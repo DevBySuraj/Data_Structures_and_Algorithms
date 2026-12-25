@@ -1,23 +1,22 @@
 class Solution {
 public:
     int peakIndexInMountainArray(vector<int>& arr) {
-        int low = 0, high = arr.size() - 1;
+        int low = 1, high = arr.size() - 2;
         int ans = 0;
-        int mid = 0;
+        int guess = 0;
         while(low <= high){
-            mid = low + (high-low)/2;
+            guess = low + (high-low)/2;
 
-            if(arr[mid] == arr[low]){
-                ans = low;
-                low++;
-                high--;
+            if(arr[guess-1] < arr[guess] && arr[guess] > arr[guess+1]){
+                ans = guess;
+                break;
             }
 
-            else if(arr[mid] > arr[mid-1]){
-                low = mid;
+            else if(arr[guess-1] < arr[guess]){
+                low = guess + 1;
             }
-            else if(arr[mid] < arr[mid-1]){
-                high = mid;
+            else if(arr[guess] > arr[guess+1]){
+                high = guess - 1;
             }
         }
         return ans;
