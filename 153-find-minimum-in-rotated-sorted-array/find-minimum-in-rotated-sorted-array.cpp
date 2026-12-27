@@ -1,24 +1,22 @@
 class Solution {
 public:
     int findMin(vector<int>& nums) {
+        int n = nums.size();
+        int low = 0, high = n-1;
+        int guess = 0;
+        int ans = -1;
 
-        int low = 0;
-        int high = nums.size() - 1;
+        while(low <= high){
+            guess = (low + high)/2;
 
-        while (low < high) {
-
-            int mid = low + (high - low) / 2;
-
-            // Minimum lies in the right half
-            if (nums[mid] > nums[high]) {
-                low = mid + 1;
+            if(nums[guess] > nums[n-1]){ //guess in part 2, move to part 1
+                low = guess + 1;
             }
-            // Minimum lies in the left half (including mid)
-            else {
-                high = mid;
+            else{
+                ans = guess;
+                high = guess - 1;
             }
         }
-
-        return nums[low];
+        return nums[ans];
     }
 };
