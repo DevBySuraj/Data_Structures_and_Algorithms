@@ -25,8 +25,8 @@ public:
             guess = (low + high) / 2;
             long long hour_sum = checkspeed(piles, guess);
 
-            cout<<guess<<endl;
-            cout<<hour_sum<<endl;
+            // cout<<guess<<endl;
+            // cout<<hour_sum<<endl;
 
             if(hour_sum <= h ) // completed in h hour_sum save but in less speed;
             {
